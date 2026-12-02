@@ -1,0 +1,98 @@
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf6;
+  --fg: #222;
+  --muted: #6e6e6e;
+  --link: #3553c4;
+  --line: #d8d6cf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --fg: #e6e6ea;
+    --muted: #9a9aa3;
+    --link: #a3b6ff;
+    --line: #2c2c33;
+  }
+}
+
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 42.5rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1.0625rem/1.65 Georgia, 'Iowan Old Style', serif;
+}
+
+a { color: var(--link); }
+
+.loading header, .loading main, .loading footer { opacity: 0; }
+html:not(.loading) :is(header, main, footer) { animation: fade-in 0.3s; }
+@keyframes fade-in { from { opacity: 0; } }
+
+header, footer, pre, code, time, .meta {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.2rem; margin: 2.5rem 0 0.25rem; clear: both; }
+h2 + p { margin-top: 0; }
+
+.meta, time, small { color: var(--muted); }
+.meta a { color: inherit; }
+p + .meta { margin-top: -0.75rem; }
+
+pre { overflow-x: auto; }
+code { font-size: 0.9em; }
+
+hr { border: 0; text-align: center; margin: 2rem 0; }
+hr::after { content: '* * *'; color: var(--muted); }
+
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--muted); }
+
+ul.posts { list-style: none; padding: 0; }
+ul.posts li { margin: 0.7rem 0; }
+
+img { max-width: 100%; height: auto; }
+
+.art { display: block; width: fit-content; margin: 1.5rem 0 -1rem; }
+.art ascii-art {
+  display: block;
+  width: fit-content;
+  mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent);
+}
+
+/* travels: photos alternate sides, text wraps around them */
+figure { width: 45%; margin: 0.35rem 0 1rem; }
+figure img { display: block; border-radius: 4px; }
+main > figure:nth-of-type(odd) { float: left; margin-right: 1.5rem; }
+main > figure:nth-of-type(even) { float: right; margin-left: 1.5rem; }
+
+footer {
+  clear: both;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+}
+footer p { margin: 0.3rem 0; }
+footer b { display: inline-block; width: 3.5rem; color: var(--muted); font-weight: normal; }
+
+@media (max-width: 34rem) {
+  main > figure:nth-of-type(n) { float: none; width: 100%; margin: 1rem 0; }
+}

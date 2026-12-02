@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A personal portfolio site.">
+<title>nhf.dev</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+<script type="module" src="/ascii/ascii.js"></script>
+<script>
+  document.documentElement.classList.add('loading');
+  const show = () => document.documentElement.classList.remove('loading');
+  setTimeout(show, 2000);
+  addEventListener('DOMContentLoaded', () => {
+    const art = document.querySelector('ascii-art');
+    const check = setInterval(() => {
+      if (art.shadowRoot?.querySelector('canvas')) { clearInterval(check); show(); }
+    }, 50);
+  });
+</script>
+</head>
+<body>
+
+<header>
+<nav><a href="/">home</a> · <a href="/blog.html">blog</a> · <a href="/projects.html">projects</a> · <a href="/travels.html">travels</a></nav>
+</header>
+
+<main>
+<h1>hi, I'm Nick</h1>
+
+<p>I'm currently a student at <a href="https://rit.edu">RIT</a>. Thanks for taking a look at my portfolio site.</p>
+
+<a class="art" href="https://www.ascii-magic.com/ascii/spiral-galaxy" title="Spiral Galaxy from ASCII Magic">
+<ascii-art piece="spiral-galaxy" size="9"></ascii-art>
+</a>
+</main>
+
+<footer>
+<p><b>links</b> <a href="https://github.com/nickf1130">github</a> · <a href="https://www.linkedin.com/in/nicholas-fennelly-4458a9270/">linkedin</a> · <a href="/Nick%20Fennelly%20Resume.pdf">resume</a></p>
+<p><b>meta</b> <a href="/links.html">links</a> · <a href="https://github.com/nickf1130/portfolio">source</a></p>
+</footer>
+
+</body>
+</html>
