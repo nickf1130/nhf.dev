@@ -1,2 +1,6 @@
 .DS_Store
 .vscode/
+
+# Local Netlify folder
+.netlify
+.env

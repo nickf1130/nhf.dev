@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cs2 · nhf.dev</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+<header>
+<nav><a href="/">home</a> · <a href="/blog.html">blog</a> · <a href="/projects.html">projects</a> · <a href="/travels.html">travels</a></nav>
+</header>
+
+<main>
+<h1>cs2</h1>
+
+<p>Big Counter-Strike fanatic playing competitively since ~2021. Below are my recent in-game stats and various settings.
+    Currently playing ESEA for <b><a href="https://www.faceit.com/en/teams/15c9a36f-8169-49eb-a41b-0a0e7567ed37/leagues">crescent</a></b>, a team consisting of my friends from college.
+    <br>
+</p>
+
+<h2>stats</h2>
+<div class="player">
+<img id="f-avatar" alt="">
+<div><b id="f-name">hoax</b><span class="form" id="f-form">loading faceit stats…</span></div>
+<div class="rank">
+<div><b id="f-rank"></b><span id="f-tier"></span></div>
+<svg viewBox="0 0 24 24" aria-hidden="true" id="f-badge"><path d="M12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12s5.373 12 12 12" fill="#121212"></path><path fill="currentColor" d="M7.042 6.773a10 10 0 00-1.297-.375l-.008-.008c-.15-.442-.255-.885-.352-1.365a9.5 9.5 0 012.1-1.515 10 10 0 00-.023 1.41c.405.21.803.458 1.155.713-.57.307-1.102.69-1.575 1.14m11.213-.375c.15-.443.255-.885.353-1.365a9.5 9.5 0 00-2.1-1.515c.037.487.052.945.022 1.41-.405.21-.795.457-1.155.712a7 7 0 011.575 1.14c.413-.15.855-.285 1.297-.375zM20.85 8.28c-.27.39-.555.758-.87 1.103-.442-.09-.9-.15-1.343-.173a7.2 7.2 0 00-.99-1.672 9 9 0 011.343-.195c.21-.413.383-.84.54-1.298.54.683.982 1.433 1.32 2.235m-.487 4.53a11 11 0 001.237-.667 9.6 9.6 0 00-.308-2.573q-.482.529-1.02.968a9 9 0 00-1.304-.368c.165.63.24 1.283.232 1.935q.587.304 1.163.698zm.36 3.18a10 10 0 01-1.388.113 9 9 0 00-.788-1.11 7 7 0 00.555-1.86c.368.255.728.54 1.05.855a8 8 0 001.32-.48 9.3 9.3 0 01-.75 2.482zm-2.333 3.173c-.458-.12-.9-.278-1.328-.465v.007a8 8 0 00-.27-1.327c.503-.42.908-.938 1.268-1.478.247.39.427.78.615 1.208.45.052.937.104 1.402.09-.48.72-1.027 1.402-1.687 1.965M7.207 17.37a8 8 0 00-.27 1.328v-.008q-.641.284-1.327.465c-.66-.563-1.208-1.245-1.688-1.965.465.015.953-.03 1.403-.09.187-.428.367-.818.615-1.208.36.54.772 1.058 1.267 1.478m-2.535-1.267c.233-.39.51-.773.788-1.11a6.5 6.5 0 01-.555-1.86 8 8 0 00-1.05.855 9 9 0 01-1.32-.48c.12.862.39 1.695.75 2.482.477.067.925.112 1.387.113m.128-3.99c-.382.195-.772.435-1.162.697v.008A13 13 0 012.4 12.15a9.6 9.6 0 01.308-2.572q.482.529 1.02.967c.427-.157.87-.277 1.305-.367a7 7 0 00-.233 1.935m-.78-2.73c.442-.098.9-.15 1.342-.173a7.2 7.2 0 01.99-1.672 10 10 0 00-1.342-.195 10 10 0 01-.54-1.298A9.6 9.6 0 003.15 8.28c.27.398.555.765.87 1.103m9.02 11.536l1.345.52-.27.699L12 21.321l-2.115.817-.27-.7 1.345-.52L7.807 19.7l.27-.7L12 20.517 15.923 19l.27.7zm2.004-12.781c.033-.05.114-.033.114.033v6.76c0 .033-.098.082-.146.066-.663-.26-1.49-.588-2.391-.945a586 586 0 00-6.041-2.37c-.066-.032-.033-.131.048-.131h6.251c.379-.623.8-1.28 1.402-2.22z"></path></svg>
+</div>
+</div>
+
+<div class="elo" id="f-elo"></div>
+
+<div class="stat-grid" id="f-stats"></div>
+
+<p class="meta split"><span>stats: last 20 of <span id="f-matches">…</span> matches</span><span>live from <a href="https://www.faceit.com/en/players/hoax">faceit</a></span></p>
+
+<script>
+  // Fake numbers shown when previewing with `py -m http.server`, where the /api/faceit function isn't running.
+  const MOCK = {
+    nickname: 'hoax', avatar: '/images/seal.gif',
+    level: 10, elo: 3245, position: 412, cutoffElo: 3010, topElo: 4560,
+    matches: 1874,
+    kda: [19.4, 14.2, 5.1], kd: 1.37, kr: 0.86, adr: 88.3, hs: 51.2, winrate: 60,
+    recent: [true, true, false, true, false],
+  };
+
+  // Where each FACEIT level starts, and its colour.
+  const LEVELS = [[0, '#eeeeee'], [501, '#1ce400'], [901, '#ffc800'], [1531, '#ff6309'], [2001, '#fe1f00']];
+
+  function show(f) {
+    const challenger = f.position && f.position <= 1000;
+    document.getElementById('f-name').textContent = f.nickname;
+    document.getElementById('f-avatar').src = f.avatar || '';
+    document.getElementById('f-avatar').hidden = !f.avatar;
+    document.getElementById('f-badge').style.display = challenger ? '' : 'none';
+    document.getElementById('f-rank').textContent = challenger ? '#' + f.position : 'level ' + f.level;
+    document.getElementById('f-tier').textContent = challenger ? 'challenger' : f.elo + ' elo';
+    document.getElementById('f-matches').textContent = f.matches;
+
+    // ELO bar: 0 to the #1 player's elo, coloured by level, with you on it.
+    const top = f.topElo || Math.round(f.elo * 1.2);
+    const at = (elo) => Math.min(100, (elo / top) * 100) + '%';
+    const stops = LEVELS.map(([from, color], i) => color + ' ' + at(from) + ' ' + at(LEVELS[i + 1] ? LEVELS[i + 1][0] : top));
+    document.getElementById('f-elo').innerHTML =
+      '<div class="elo-bar" style="background: linear-gradient(to right, ' + stops.join(', ') + ')"></div>' +
+      (f.cutoffElo ? '<span class="mark cut" style="left: ' + at(f.cutoffElo) + '"><span>top 1000</span></span>' : '') +
+      '<span class="mark you" style="left: ' + at(f.elo) + '"><b>' + f.elo + '</b><img id="f-you" alt=""></span>' +
+      (f.topElo ? '<span class="end">#1 · ' + f.topElo + '</span>' : '');
+    document.getElementById('f-you').src = f.avatar || '/favicon.ico';
+
+    // One text block: big number, small label underneath.
+    const stat = (value, label) => '<div><b>' + value + '</b><span>' + label + '</span></div>';
+    document.getElementById('f-stats').innerHTML =
+      stat(f.kda.map(Math.round).join(' / '), 'k/d/a') +
+      stat(f.kd.toFixed(2), 'k/d') +
+      stat(f.kr.toFixed(2), 'k/r') +
+      stat(Math.round(f.adr), 'adr') +
+      stat(Math.round(f.hs) + '%', 'hs') +
+      stat(Math.round(f.winrate) + '%', 'win');
+
+    let form = '';
+    for (const won of f.recent) form += won ? '<i class="w">W</i>' : '<i class="l">L</i>';
+    document.getElementById('f-form').innerHTML = form;
+  }
+
+  // Real stats when the function is running (Netlify, or `netlify dev`); fake ones under a plain local server.
+  const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  fetch('/api/faceit')
+    .then((res) => (res.ok ? res.json() : Promise.reject()))
+    .then(show)
+    .catch(() => {
+      if (local) show(MOCK);
+      else document.getElementById('f-form').textContent = 'faceit stats unavailable right now';
+    });
+</script>
+
+<h2>settings</h2>
+<table>
+<tr><th>dpi</th><td>500</td></tr>
+<tr><th>sensitivity</th><td>1.00</td></tr>
+<tr><th>edpi</th><td>500</td></tr>
+<tr><th>cm/360</th><td>83.1 cm</td></tr>
+<tr><th>zoom sensitivity</th><td>1.05</td></tr>
+<tr><th>resolution</th><td>1280x1024 (5:4 stretched)</td></tr>
+<tr><th>refresh rate</th><td>360</td></tr>
+</table>
+
+<p><b>crosshair</b><br>
+<code>CSnBAzYp5uNERqbePBrROJnWAHTV5Lop7nj4yGRzEYpX5R</code> <button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent); this.textContent = 'copied'">copy</button></p>
+
+<p><b>viewmodel</b><br>
+<code>viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 2; viewmodel_offset_z -2</code> <button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent); this.textContent = 'copied'">copy</button></p>
+
+<p><b>launch options</b><br>
+<code>-allow_third_party_software</code> <button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent); this.textContent = 'copied'">copy</button></p>
+
+<h2 id="gear">gear</h2>
+<ul>
+<li><b>mouse</b>: Logitech G Pro X Superlight V1</li>
+<li><b>mousepad</b>: QcK Heavy</li>
+<li><b>keyboard</b>: Wooting 60HE</li>
+<li><b>headset</b>: Steelseries Arctis Pro Wireless</li>
+<li><b>monitor</b>: Alienware AW2724HF</li>
+</ul>
+</main>
+
+<footer>
+<p><b>me</b> <a href="https://github.com/nickf1130">github</a> · <a href="https://www.linkedin.com/in/nicholas-fennelly-4458a9270/">linkedin</a> · <a href="/Nick%20Fennelly%20Resume.pdf">resume</a></p>
+<p><b>meta</b> <a href="/links.html">links</a> · <a href="/uses.html">uses</a> · <a href="https://github.com/nickf1130/nhf.dev">source</a></p>
+</footer>
+
+</body>
+</html>

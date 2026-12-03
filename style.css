@@ -66,6 +66,42 @@ hr::after { content: '* * *'; color: var(--muted); }
 
 blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--muted); }
 
+/* cs2: faceit header, elo bar, stats, map bars, settings table, copy buttons */
+.player { display: flex; align-items: center; gap: 0.9rem; margin: 0.75rem 0 0; }
+.player > img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.player b, .stat-grid b { display: block; font-size: 1.5rem; line-height: 1.2; }
+.player .rank { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; text-align: right; }
+.player svg { width: 56px; height: 56px; color: #e8202e; }
+.player span, .stat-grid span, .elo, table td, button { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; }
+.player span, .stat-grid span, .elo .cut span, .elo .end { color: var(--muted); }
+
+/* the bar is 6px tall; markers are centred on it, labels hang above (you) or below (cutoff, #1) */
+.elo { position: relative; margin: 3rem 0 2.5rem; }
+.elo-bar { height: 6px; border-radius: 3px; }
+.elo .mark { position: absolute; top: 3px; transform: translate(-50%, -50%); }
+.elo .you img { display: block; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bg); }
+.elo .you b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 0.15rem; }
+.elo .cut { width: 2px; height: 14px; background: var(--fg); }
+.elo .cut span, .elo .end { position: absolute; top: 100%; margin-top: 0.3rem; white-space: nowrap; }
+.elo .cut span { left: 50%; transform: translateX(-50%); }
+.elo .end { right: 0; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 0.75rem 1.5rem; }
+.stat-grid b { font-size: 1.3rem; }
+.split { display: flex; justify-content: space-between; }
+@media (max-width: 34rem) { .stat-grid { grid-template-columns: repeat(3, auto); } }
+
+
+.form i { display: inline-block; width: 1.2rem; margin: 0.25rem 0.2rem 0 0; font-size: 0.75rem; text-align: center; font-style: normal; color: #fff; }
+.form .w { background: #2e9d52; }
+.form .l { background: #c8423b; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.3rem 0; border-bottom: 1px dashed var(--line); text-align: left; }
+th { font-weight: normal; color: var(--muted); }
+
+button { padding: 0 0.4rem; background: none; color: var(--link); border: 1px dashed var(--line); cursor: pointer; }
+
 ul.posts { list-style: none; padding: 0; }
 ul.posts li { margin: 0.7rem 0; }
 
