@@ -7,10 +7,11 @@ const NICKNAME = 'hoax';
 const REGION = 'NA';
 
 async function get(path) {
-  const res = await fetch(API + path, {
-    headers: { Authorization: 'Bearer ' + process.env.FACEIT_API_KEY },
-  });
-  if (!res.ok) throw new Error(path + ' returned ' + res.status);
+  const key = (process.env.FACEIT_API_KEY ?? '').trim(); // trim: a pasted key often carries a space or newline
+  if (!key) throw new Error('FACEIT_API_KEY is not set for this deploy');
+  const res = await fetch(API + path, { headers: { Authorization: 'Bearer ' + key } });
+  // FACEIT's error body says what was wrong; it never contains the key.
+  if (!res.ok) throw new Error(path + ' returned ' + res.status + ': ' + (await res.text()).slice(0, 300));
   return res.json();
 }
 
