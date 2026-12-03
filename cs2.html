@@ -57,7 +57,7 @@
     const stops = LEVELS.map(([from, color], i) => color + ' ' + at(from) + ' ' + at(LEVELS[i + 1] ? LEVELS[i + 1][0] : top));
     document.getElementById('f-elo').innerHTML =
       '<div class="elo-bar" style="background: linear-gradient(to right, ' + stops.join(', ') + ')"></div>' +
-      (f.cutoffElo ? '<span class="mark cut" style="left: ' + at(f.cutoffElo) + '"><span>top 1000</span></span>' : '') +
+      (f.cutoffElo ? '<span class="mark cut" style="left: ' + at(f.cutoffElo) + '"><span>top 1000 (NA)</span></span>' : '') +
       '<span class="mark you" style="left: ' + at(f.elo) + '"><b>' + f.elo + '</b><img id="f-you" alt=""></span>' +
       (f.topElo ? '<span class="end">#1 · ' + f.topElo + '</span>' : '');
     document.getElementById('f-you').src = f.avatar || '/favicon.ico';
@@ -92,7 +92,7 @@
 <tr><th>cm/360</th><td>83.1 cm</td></tr>
 <tr><th>zoom sensitivity</th><td>1.05</td></tr>
 <tr><th>resolution</th><td>1280x1024 (5:4 stretched)</td></tr>
-<tr><th>refresh rate</th><td>360</td></tr>
+<tr><th>refresh rate</th><td>360 hz</td></tr>
 </table>
 
 <p><b>crosshair</b><br>
