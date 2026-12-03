@@ -30,11 +30,7 @@ export default function create() {
   const PITCH = 0.36, W = 0.12;
   const r = rng(17);
   const stars = Array.from({ length: 120 }, () => [Math.floor(r() * cols), Math.floor(r() * rows), r() * TAU, r()]);
-  // disk stars that ride the arms
-  const dstars = Array.from({ length: 160 }, () => {
-    const rad = 4 + r() * 40, arm = r() < 0.5 ? 0 : Math.PI;
-    return [rad, arm + Math.log(rad) / PITCH + (r() - 0.5) * 0.7, r() * TAU];
-  });
+  // nhf.dev edit: removed the blinking "disk stars" that rode the arms, so only the galaxy itself turns.
   return (t) => {
     g.clear();
     const spin = t * W;
@@ -69,13 +65,6 @@ export default function create() {
       if (g.get(sx, sy) !== "░") continue;
       const tw = 0.5 + 0.5 * Math.sin(t * (1 + b * 2) + ph);
       g.set(sx, sy, b > 0.85 && tw > 0.5 ? "+" : tw > 0.4 ? "·" : ".", K("star", b > 0.5 ? 1 : 0));
-    }
-    for (const [rad, a0, ph] of dstars) {
-      const a = a0 + spin;
-      const u = Math.cos(a) * rad, w = Math.sin(a) * rad * S;
-      const x = cx + u * cr - w * sr, y = cy + (u * sr + w * cr) / 2;
-      const tw = Math.sin(t * 2 + ph);
-      if (tw > -0.3) g.set(x, y, tw > 0.6 ? "*" : "·", K("star", 1));
     }
     return g.frame();
   };
