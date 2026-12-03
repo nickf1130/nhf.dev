@@ -38,15 +38,6 @@
 <p class="meta split"><span>stats: last 20 of <span id="f-matches">…</span> matches</span><span>live from <a href="https://www.faceit.com/en/players/hoax">faceit</a></span></p>
 
 <script>
-  // Fake numbers shown when previewing with `py -m http.server`, where the /api/faceit function isn't running.
-  const MOCK = {
-    nickname: 'hoax', avatar: '/images/seal.gif',
-    level: 10, elo: 3245, position: 412, cutoffElo: 3010, topElo: 4560,
-    matches: 1874,
-    kda: [19.4, 14.2, 5.1], kd: 1.37, kr: 0.86, adr: 88.3, hs: 51.2, winrate: 60,
-    recent: [true, true, false, true, false],
-  };
-
   // Where each FACEIT level starts, and its colour.
   const LEVELS = [[0, '#eeeeee'], [501, '#1ce400'], [901, '#ffc800'], [1531, '#ff6309'], [2001, '#fe1f00']];
 
@@ -86,15 +77,11 @@
     document.getElementById('f-form').innerHTML = form;
   }
 
-  // Real stats when the function is running (Netlify, or `netlify dev`); fake ones under a plain local server.
-  const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  // Needs the function running: on Netlify, or locally with `netlify dev`.
   fetch('/api/faceit')
     .then((res) => (res.ok ? res.json() : Promise.reject()))
     .then(show)
-    .catch(() => {
-      if (local) show(MOCK);
-      else document.getElementById('f-form').textContent = 'faceit stats unavailable right now';
-    });
+    .catch(() => { document.getElementById('f-form').textContent = 'faceit stats unavailable right now'; });
 </script>
 
 <h2>settings</h2>
