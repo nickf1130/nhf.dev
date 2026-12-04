@@ -4,3 +4,6 @@
 # Local Netlify folder
 .netlify
 .env
+
+# Pages being worked on, kept off the live site
+drafts/
